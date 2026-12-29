@@ -18,14 +18,8 @@ feature-depth = 1
 unmaintained = "all"
 yanked = "deny"
 ignore = [
-  # Marvin Attack (timing side channel in RSA private-key operations) in rsa
-  # 0.9, pulled in by openidconnect 4.1. The module only verifies ID-token
-  # signatures with the IdP's public keys and never holds an RSA private key;
-  # private-key signing appears only in the tests. Drop this once openidconnect
-  # moves to rsa 0.10.
-  { id = "RUSTSEC-2023-0071", reason = "public-key verification only; no RSA private key in the module" },
   # chrono is unmaintained (informational, no vulnerability). It reaches the
-  # module only through openidconnect 4.1 and oauth2 5.0, whose public APIs use
+  # module only through openidconnect 4.1 and oauth2 5.x, whose public APIs use
   # chrono types; no release of either drops it, and no other OIDC client crate
   # avoids both chrono and reqwest. The module itself does not use chrono.
   { id = "RUSTSEC-2026-0543", reason = "unmaintained, not vulnerable; required by openidconnect and oauth2" },
